@@ -1,0 +1,13 @@
+# Repo-wide ignores. Project-specific rules live in backend/.gitignore and frontend/.gitignore.
+
+# Visual Studio (when the repo root is opened as a folder)
+.vs/
+
+# Local environment and secret files
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

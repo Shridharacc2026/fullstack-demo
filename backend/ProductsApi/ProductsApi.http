@@ -1,0 +1,20 @@
+@ProductsApi_HostAddress = http://localhost:5287
+
+GET {{ProductsApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+GET {{ProductsApi_HostAddress}}/api/products
+
+###
+
+GET {{ProductsApi_HostAddress}}/api/products/1
+
+###
+POST {{ProductsApi_HostAddress}}/api/products
+content-type: application/json
+
+{"name": "Monitor", "price": 9000 }
+
+
