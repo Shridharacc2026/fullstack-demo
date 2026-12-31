@@ -1,22 +1,31 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Product, ProductItem } from './services/product';
+import { Header } from './header/header';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule],
+  imports: [FormsModule, Header],
   template: `
-    <h1>Products</h1>
-    @if (error()) { <p style="color:red">{{ error() }}</p> }
-    <ul>
-      @for (p of products(); track p.id) {
-        <li>{{ p.name }} – ₹{{ p.price }}</li>
-      }
-    </ul>
-    <input [(ngModel)]="name" placeholder="Name" />
-    <input [(ngModel)]="price" type="number" placeholder="Price" />
-    <button type="button" (click)="add()">Add</button>
-  `
+    <app-header />
+    <main>
+      <h1>Products</h1>
+      @if (error()) { <p style="color:red">{{ error() }}</p> }
+      <ul>
+        @for (p of products(); track p.id) {
+          <li>{{ p.name }} – ₹{{ p.price }}</li>
+        }
+      </ul>
+      <input [(ngModel)]="name" placeholder="Name" />
+      <input [(ngModel)]="price" type="number" placeholder="Price" />
+      <button type="button" (click)="add()">Add</button>
+    </main>
+  `,
+  styles: `
+    main {
+      padding: 1.5rem;
+    }
+  `,
 })
 export class App implements OnInit {
   private service = inject(Product);
