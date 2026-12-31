@@ -1,4 +1,6 @@
-# Frontend
+# Full Stack Demo
+
+Angular frontend that lists and adds products through the ASP.NET Core API in [`backend/`](../backend).
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.19.
 
